@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #050505;
+  color: #FAFAFA;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: -0.015em;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0F0F11;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272A;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3F3F46;
+}
+
+@layer components {
+  .panel {
+    @apply bg-bg-elevated border border-border-subtle rounded-lg;
+  }
+
+  .panel-soft {
+    @apply bg-bg-surface border border-border-subtle rounded-lg;
+  }
+
+  .stat-label {
+    @apply text-text-secondary text-xs uppercase tracking-widest;
+  }
+
+  .stat-value {
+    @apply font-mono text-text-primary text-2xl;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2 rounded-md text-sm text-text-secondary hover:text-text-primary hover:bg-bg-surface transition-colors;
+  }
+
+  .nav-item-active {
+    @apply bg-bg-surface text-text-primary border-l-2 border-brand-china-red;
+  }
+
+  .btn-primary {
+    @apply px-4 py-2 bg-brand-china-red text-white rounded-md text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 bg-bg-surface border border-border-subtle text-text-primary rounded-md text-sm font-medium hover:bg-bg-elevated transition-colors;
+  }
+
+  .chip {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-mono bg-bg-surface border border-border-subtle text-text-secondary;
+  }
+
+  .chip-green {
+    @apply bg-brand-tech-green/10 border-brand-tech-green/30 text-brand-tech-green;
+  }
+
+  .chip-red {
+    @apply bg-brand-china-red/10 border-brand-china-red/30 text-brand-china-red;
+  }
+}
+
+input,
+textarea,
+select,
+button {
+  font-family: inherit;
+}
